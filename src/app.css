@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-war-dark: #0f172a;
+	--color-war-darker: #020617;
+	--color-war-card: #1e293b;
+	--color-war-border: #334155;
+	--color-war-accent: #f59e0b;
+	--color-war-accent-hover: #d97706;
+	--color-war-success: #22c55e;
+	--color-war-danger: #ef4444;
+	--color-war-info: #3b82f6;
+	--color-war-warning: #eab308;
+	--color-war-text: #f8fafc;
+	--color-war-muted: #94a3b8;
+	--color-war-sev1: #ef4444;
+	--color-war-sev2: #f97316;
+	--color-war-sev3: #eab308;
+	--color-war-sev5: #dc2626;
+}
+
+@layer base {
+	body {
+		@apply bg-war-darker text-war-text font-sans antialiased;
+	}
+
+	::selection {
+		@apply bg-war-accent/30 text-white;
+	}
+
+	::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	::-webkit-scrollbar-track {
+		@apply bg-war-darker;
+	}
+
+	::-webkit-scrollbar-thumb {
+		@apply bg-war-border rounded-full;
+	}
+}
+
+@layer components {
+	.btn-primary {
+		@apply bg-war-accent hover:bg-war-accent-hover text-war-darker font-bold py-3 px-6 rounded-lg transition-all duration-200 cursor-pointer inline-flex items-center gap-2 text-sm uppercase tracking-wider;
+	}
+
+	.btn-secondary {
+		@apply border border-war-border hover:border-war-accent text-war-muted hover:text-war-accent py-3 px-6 rounded-lg transition-all duration-200 cursor-pointer inline-flex items-center gap-2 text-sm;
+	}
+
+	.btn-danger {
+		@apply bg-war-danger/20 hover:bg-war-danger/40 text-war-danger border border-war-danger/30 font-bold py-3 px-6 rounded-lg transition-all duration-200 cursor-pointer inline-flex items-center gap-2 text-sm;
+	}
+
+	.card {
+		@apply bg-war-card border border-war-border rounded-xl p-6;
+	}
+
+	/* card-interactive: expanded inline to avoid @apply referencing same-layer class */
+	.card-interactive {
+		@apply bg-war-card border border-war-border rounded-xl p-6 hover:border-war-accent/50 transition-all duration-300 cursor-pointer;
+	}
+
+	.badge {
+		@apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold;
+	}
+
+	/* badge-sev*: expanded inline */
+	.badge-sev1 {
+		@apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-war-sev1/20 text-war-sev1 border border-war-sev1/30;
+	}
+
+	.badge-sev2 {
+		@apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-war-sev2/20 text-war-sev2 border border-war-sev2/30;
+	}
+
+	.badge-sev5 {
+		@apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-war-sev5/20 text-war-sev5 border border-war-sev5/30;
+	}
+
+	.glow-accent {
+		box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+	}
+
+	.glow-danger {
+		box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+	}
+
+	.pulse-border {
+		animation: pulse-border 2s ease-in-out infinite;
+	}
+
+	@keyframes pulse-border {
+		0%, 100% { border-color: rgba(239, 68, 68, 0.3); }
+		50% { border-color: rgba(239, 68, 68, 0.8); }
+	}
+
+	.timer-critical {
+		animation: timer-pulse 1s ease-in-out infinite;
+	}
+
+	@keyframes timer-pulse {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0.5; }
+	}
+
+	.slide-in {
+		animation: slide-in 0.3s ease-out;
+	}
+
+	@keyframes slide-in {
+		from { opacity: 0; transform: translateX(20px); }
+		to { opacity: 1; transform: translateX(0); }
+	}
+
+	.fade-in {
+		animation: fade-in 0.5s ease-out;
+	}
+
+	@keyframes fade-in {
+		from { opacity: 0; transform: translateY(10px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+}
